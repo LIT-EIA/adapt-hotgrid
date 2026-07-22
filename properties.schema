@@ -8,6 +8,7 @@
       "type": "string",
       "required": true,
       "default": "Selectable image component. Select each item to show more information.",
+      "placeholder": "Selectable image component. Select each item to show more information. / Composant d'image avec éléments sélectionnables. Sélectionnez chaque élément pour afficher plus d'informations.",
       "inputType": "Text",
       "validators": []
     },

@@ -11,6 +11,10 @@ define([
         },
 
         initialize: function() {
+            var hotgrid = Adapt.course.get('_globals')._components._hotgrid;
+            if (!hotgrid.ariaRegion) {
+                hotgrid.ariaRegion = $.i18n('adapt-hotgrid-ariaRegion');
+            }
             ComponentView.prototype.initialize.call(this);
             this.setDeviceSize();
             this.setUpViewData();
