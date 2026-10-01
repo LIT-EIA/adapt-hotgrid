@@ -54,9 +54,16 @@ define([
             this.$('.hotgrid-popup-count').html(labelText);
         },
 
-        handleTabs: function() {
-            this.$('.hotgrid-item:not(.active) *').a11y_on(false);
-            this.$('.hotgrid-item.active *').a11y_on(true);
+        handleTabs: function(index) {
+
+            this.$('.hotgrid-item')
+                .not('[data-index="' + index + '"]')
+                .find('*')
+                .a11y_on(false);
+
+            this.$('.hotgrid-item[data-index="' + index + '"]')
+                .find('*')
+                .a11y_on(true);
         },
 
         onItemsActiveChange: function(item, _isActive) {
@@ -64,7 +71,7 @@ define([
 
             var index = item.get('_index');
             this.updatePageCount();
-            this.handleTabs();
+            this.handleTabs(index);
             this.applyItemClasses(index);
             this.handleFocus(index);
         },
